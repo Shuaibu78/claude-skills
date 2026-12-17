@@ -50,6 +50,13 @@ Keys: Krug, DOET, Garrett, Lupton, RUI-s (see sources.md). `[std]` = web standar
 - Content is as wide as it needs, not stretched to fill. [RUI-s 3]
 - Prefer space, background or shadow over yet another border. [RUI-s 8]
 
+## E2. Colour and palette
+- A small palette with clear roles: background, surface, text, muted text, one accent, and semantic success/warning/danger. Near-duplicate shades are merged. [RUI-s 5]
+- Greys and shades come from a defined scale, not picked ad hoc per component. [RUI-s 5]
+- The accent is reserved for the primary action and key state, so it still stands out. [RUI-s 2, 5]
+- Semantic colours mean the same thing everywhere (red is never decoration). [std]
+- Coloured text on coloured backgrounds still meets contrast. [std]
+
 ## F. Typography
 - Each hierarchy level has consistent cues, about three at most; inline emphasis needs only one. [Lupton p. 132]
 - Headings sit closer to what they introduce than to what precedes them; levels are unmistakably different. [Krug 3]

@@ -45,6 +45,15 @@ Read [references/checklist.md](references/checklist.md) and apply every section 
 
 Colours with alpha must be flattened onto their real background first; the script takes solid hex only.
 
+Hierarchy, spacing and flow are not optional extras: apply checklist sections D (navigation), E (hierarchy and spacing) and the task walk in step 3 on every review, not only colour.
+
+### Palette
+
+Collect the colours in use (theme file, CSS variables, or `grep -rhoE '#[0-9a-fA-F]{3,8}\b' <styles> | sort | uniq -c`). Then:
+
+- **New project, or no consistent palette** (many near-duplicate colours, no clear roles, accents competing): recommend a palette. Give 4–6 named hex values with roles (background, surface, text, muted text, accent) plus success, warning and danger colours, each text pair contrast-checked, and say which findings it fixes. Fit it to the product's subject and audience, not a generic default.
+- **Established product with a design system:** don't propose a rebrand. Flag only palette problems with a user consequence (failed contrast, meaning by colour alone, an accent that competes with the primary action, too many near-duplicate shades), and fix them within the existing palette.
+
 ## 5. Find the level of the problem
 
 Place each important finding on Garrett's planes: **strategy > scope > structure > skeleton > surface**. Each plane constrains the ones above it, so fix at the lowest plane where the cause lives. Do not prescribe a colour change (surface) for a step that should not exist (structure). Symptoms sharing a cause become one finding. [Garrett 2]
@@ -79,6 +88,9 @@ Format:
     - Evidence: seen / measured / inferred, with the detail
     - Fix: the concrete change (exact copy, value, control or step)
     - Why: principle [source]
+
+    ### Palette (only when recommending one)
+    | Name | Hex | Role | Contrast on background |
 
     ### Working well
     Up to three things worth protecting, so fixes do not break them.
