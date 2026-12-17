@@ -22,7 +22,9 @@ Included unmodified, each with its license. ui-ux-review and develop-design read
 | Skill | Source | License |
 |---|---|---|
 | animate, improve-animations, review-animations, find-animation-opportunities, choreograph, remove-animations, interrupt-ui, gestures, animation-performance, emil-design-eng, fix-layout-shift, break-ui, mobile-native, ui-research, pick-ui-library | [emilkowalski/skills](https://github.com/emilkowalski/skills) by Emil Kowalski | MIT |
-| web-design-guidelines | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) by Vercel | MIT |
+| web-design-guidelines, react-best-practices, composition-patterns, react-view-transitions | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) by Vercel | MIT |
 | webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) by Anthropic | Apache 2.0 |
+
+react-view-transitions ships its own motion values (400 ms slides, `ease-in` exits). ui-ux-review and develop-design use it for the `<ViewTransition>` API only and take timing and whether to animate at all from `animate` and `review-animations`.
 
 develop-design's [design-direction reference](develop-design/references/design-direction.md) is adapted from Anthropic's [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill (Apache 2.0).

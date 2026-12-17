@@ -58,6 +58,9 @@ These skills sit next to this one in the skills folder. When the work reaches th
 | A component the project doesn't have yet (toast, drawer, command menu, OTP input) | `pick-ui-library`, after checking what the project already uses |
 | A screen that will be used on phones | `mobile-native` (its Baseline section) |
 | A pattern you're unsure how the best products handle | `ui-research`, before building |
+| React components with variants or shared state (avoid boolean-prop sprawl) | `composition-patterns` |
+| React or Next.js pages, data fetching, anything that affects load time | `react-best-practices` (CRITICAL and HIGH rules first: waterfalls, bundle size, server) |
+| Route, shared-element or list transitions with React's `<ViewTransition>` | `react-view-transitions` for the API and wiring only. Whether a transition exists, its easing and its duration come from `animate`: no transitions on frequent in-app navigation, tab switches or keystroke filtering; no `ease-in`; UI under 300 ms; reduced motion keeps an opacity fade instead of zeroing everything. |
 
 ## Verify loop
 

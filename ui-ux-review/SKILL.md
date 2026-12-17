@@ -72,6 +72,8 @@ These skills sit next to this one in the skills folder. When a review touches th
 | A phone-facing web app | `mobile-native` (symptom table) | Sticky hover, input zoom, 100vh, safe areas, tap delay. |
 | Frontend code to check line by line | `web-design-guidelines` (references/command.md) | Vercel's rule list for accessibility, forms, focus, typography and copy. Where it conflicts with the project's copy style (it asks for Title Case), the project wins. |
 | Component polish (press states, popover origin, tooltips) | `emil-design-eng` (review checklist) | Interaction details. |
+| React `<ViewTransition>` or route transitions | `react-view-transitions` (troubleshooting.md) for why one doesn't fire; judge the motion itself with `review-animations`, whose values win | Broken or missing morphs, transitions firing on every refresh or keystroke. |
+| Slow loads, flicker on hydration, or input lag in React/Next.js | `react-best-practices` (the waterfall, bundle, hydration and re-render rules) | The code cause behind what the user feels as slowness. |
 
 If a companion file is missing, carry on with this skill alone and say which check you skipped.
 
