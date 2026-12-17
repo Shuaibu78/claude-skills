@@ -1,6 +1,6 @@
 ---
 name: ui-ux-review
-description: Review a user interface (running app, screenshot, mockup or frontend code) for usability, interaction, visual hierarchy, typography, copy and accessibility problems, using rules drawn from Krug, Norman, Garrett and Lupton. Use when the user asks for a design review, UI/UX review, usability critique, "does this look good", "why is this screen confusing", "review this page/flow/form/component", or wants design feedback before shipping frontend work. Not for code-correctness review.
+description: Review a user interface (running app, screenshot, mockup or frontend code) for usability, interaction, visual hierarchy, spacing, colour, typography, copy, motion and accessibility problems, using rules drawn from Krug, Norman, Garrett and Lupton. Use when the user asks for a design review, UI/UX review, usability critique, "does this look good", "why is this screen confusing", "review this page/flow/form/component", or wants design feedback before shipping frontend work. Not for code-correctness review.
 ---
 
 # UI/UX design review
@@ -53,6 +53,31 @@ Collect the colours in use (theme file, CSS variables, or `grep -rhoE '#[0-9a-fA
 
 - **New project, or no consistent palette** (many near-duplicate colours, no clear roles, accents competing): recommend a palette. Give 4–6 named hex values with roles (background, surface, text, muted text, accent) plus success, warning and danger colours, each text pair contrast-checked, and say which findings it fixes. Fit it to the product's subject and audience, not a generic default.
 - **Established product with a design system:** don't propose a rebrand. Flag only palette problems with a user consequence (failed contrast, meaning by colour alone, an accent that competes with the primary action, too many near-duplicate shades), and fix them within the existing palette.
+
+### Companion skills
+
+These skills sit next to this one in the skills folder. When a review touches their area, read the named file (`<this skill's dir>/../<skill>/SKILL.md` and the references it names) and apply its rules. Their findings go into this report with the same evidence and severity rules, not as a separate report. Each can also be run on its own.
+
+| When the UI has | Read and apply | What it adds |
+|---|---|---|
+| Any animation or transition | `review-animations` (SKILL.md + STANDARDS.md) | The ten motion standards and exact easing/duration values. Put motion findings in a Before / After / Why table under their severity. |
+| State changes that teleport (content pops in, panels with no origin) | `find-animation-opportunities` | Its four-question gate. Suggest at most 4, and only ones that pass. |
+| Motion that makes it feel slow, or motion on keyboard and 100+/day actions | `remove-animations` (its gate only; don't edit in a review) | Which motion to delete or reduce. |
+| Several elements animating together | `choreograph` | One entrance per container, non-uniform stagger, what stays still. |
+| Menus, dialogs, drawers, toggles | `interrupt-ui` (its "What you see / Cause / Fix" table) | Whether each can be reversed mid-animation. |
+| Drag, swipe, sheets | `gestures` | 1:1 tracking, velocity dismissal, touch checklist. |
+| Janky or stuttering motion | `animation-performance` (symptom table) | Which property or thread causes it. |
+| Content that jumps on load or after a click | `fix-layout-shift` (CATALOG.md) | The cause for each kind of shift. |
+| Lists, cards, tables or anything rendering user data | `break-ui` (CATALOG.md, failure signatures) | Realistic worst-case values to check states against: long names, unbreakable emails, 0 and 1 items, missing fields. |
+| A phone-facing web app | `mobile-native` (symptom table) | Sticky hover, input zoom, 100vh, safe areas, tap delay. |
+| Frontend code to check line by line | `web-design-guidelines` (references/command.md) | Vercel's rule list for accessibility, forms, focus, typography and copy. Where it conflicts with the project's copy style (it asks for Title Case), the project wins. |
+| Component polish (press states, popover origin, tooltips) | `emil-design-eng` (review checklist) | Interaction details. |
+
+If a companion file is missing, carry on with this skill alone and say which check you skipped.
+
+To see the running app, `webapp-testing` drives a headless browser for screenshots at each width and state.
+
+A review stays a review: name the skill that would fix a finding (`improve-animations` for a codebase-wide motion plan, `fix-layout-shift`, `interrupt-ui`, `break-ui`, `mobile-native`) instead of applying it.
 
 ## 5. Find the level of the problem
 

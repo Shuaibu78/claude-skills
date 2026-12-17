@@ -1,6 +1,6 @@
 # Design direction (no design uploaded)
 
-Adapted from Anthropic's frontend-design skill. Use it when there is no design to match and you have to choose the look yourself.
+Adapted from Anthropic's frontend-design skill (https://github.com/anthropics/skills, Apache License 2.0, see LICENSE-frontend-design.txt). Modified: light edits for wording and markdown structure. Use it when there is no design to match and you have to choose the look yourself.
 
 Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography and layout that are specific to this brief, and take aesthetic risk if justified.
 

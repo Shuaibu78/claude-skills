@@ -30,8 +30,9 @@ Read [references/design-direction.md](references/design-direction.md) and follow
    - **Hierarchy:** per screen, what is seen first, second and third, and the single primary action.
    - **Layout:** an ASCII wireframe per screen at desktop and mobile, with alignment.
    - **Flow:** the steps of each main task, including empty, loading, error and success states.
+   - **Motion:** the few moments that animate, each passed through the gate in `find-animation-opportunities` (frequency, purpose, speed, function). Nothing animates on keyboard actions or 100+/day surfaces. Name the easing and duration tokens (`--ease-out`, `--ease-in-out`, `--ease-drawer` from `animate`), unless the project already has its own.
 4. **Review the plan** against the brief and the generic-defaults list in the reference. Revise any part you would have produced for any similar brief, and say what you changed.
-5. **Tokens first.** Put colour, type and spacing in one place (CSS variables or the theme file) before building components, and use only those values.
+5. **Tokens first.** Put colour, type, spacing and motion in one place (CSS variables or the theme file) before building components, and use only those values.
 6. Build at 1440 px and make it work on tablet (768), mobile (375) and laptop (1100), with every state from step 3.
 
 ## Domain rules first
@@ -45,11 +46,26 @@ Read [references/design-direction.md](references/design-direction.md) and follow
 - Use existing design tokens; don't hardcode a value that has a token.
 - If something needs a component that doesn't exist, tell the user before building a new one.
 
+## Companion skills (both modes)
+
+These skills sit next to this one in the skills folder. When the work reaches their area, read `<this skill's dir>/../<skill>/SKILL.md` (and the references it names) and follow it. If one is missing, carry on and say which rules you skipped.
+
+| When you are building | Follow |
+|---|---|
+| Any animation or transition | `animate` (and its RECIPES.md for buttons, dropdowns, tooltips, modals, drawers, toasts, accordions) |
+| Several elements entering or changing together | `choreograph` |
+| Drag, swipe, sheets, hold-to-confirm | `gestures` |
+| A component the project doesn't have yet (toast, drawer, command menu, OTP input) | `pick-ui-library`, after checking what the project already uses |
+| A screen that will be used on phones | `mobile-native` (its Baseline section) |
+| A pattern you're unsure how the best products handle | `ui-research`, before building |
+
 ## Verify loop
 
 1. Build it.
-2. Run the app and screenshot the result at the frame width above.
+2. Run the app and screenshot the result at the frame width above. If no browser tool is set up, use `webapp-testing` to drive a headless browser.
 3. Compare section by section: layout, spacing, type size and weight, colours, alignment, icons. From a design, compare against the Figma export. With no design, compare against the plan and the reference's restraint rules.
 4. List each mismatch you find, fix it, then re-screenshot.
 5. Repeat until no visible differences remain (max 4 rounds), then show the user the final screenshot (next to the design, if there is one) and list anything you couldn't match and why.
-6. Run the ui-ux-review skill on the running page and fix or report what it finds.
+6. Stress the states: feed lists, cards and tables the worst-case values in `break-ui`'s CATALOG.md (long names, unbreakable emails, 0 and 1 items, missing fields), at 320 px and 200% zoom. Fix what breaks.
+7. If the screen animates, check it against `review-animations` (SKILL.md and STANDARDS.md) and interrupt each animation halfway as `interrupt-ui` describes. If the screen loads data, reload it on a throttled connection and look for content that jumps (`fix-layout-shift` CATALOG.md).
+8. Run the ui-ux-review skill on the running page (it also pulls in these companion skills) and fix or report what it finds.
